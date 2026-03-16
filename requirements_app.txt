@@ -1,0 +1,16 @@
+# Additional packages required by the GRIB2 tidal current service.
+# Install on top of the base image packages (numpy, scipy, netCDF4, xarray,
+# dask, eccodes, cfgrib, requests, tqdm, matplotlib, jupyterlab).
+
+# Web framework and ASGI server
+fastapi>=0.111,<1
+uvicorn[standard]>=0.30,<1
+
+# Tidal prediction engine (pip-only; no conda package)
+# v3.x API is assumed — pyTMD.compute.tide_currents(), lowercase kwargs,
+# returns xr.DataTree.  Adjust the upper bound when upgrading.
+pyTMD>=3.0,<4
+
+# timescale is pyTMD v3's time-handling dependency (installed automatically
+# as a transitive dependency of pyTMD>=3, but pinned here for clarity)
+timescale>=1.0,<2
