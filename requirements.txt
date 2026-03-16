@@ -1,0 +1,57 @@
+# ── Core numeric stack ────────────────────────────────────────────────────────
+# numpy and scipy must be installed before utide, which has no binary wheels
+# and builds against whatever numpy ABI is present at install time.
+numpy>=1.26,<3
+scipy>=1.11,<2
+
+# ── NetCDF / OPeNDAP access ───────────────────────────────────────────────────
+# netCDF4 links against the system libnetcdf installed in the Dockerfile.
+# Debian bookworm's libnetcdf is compiled with libcurl OPeNDAP/DAP2 support,
+# so xarray can open remote opendap:// / https:// ERDDAP URLs directly.
+netCDF4>=1.6,<2
+
+# pydap is a pure-Python OPeNDAP client that xarray can use as an alternative
+# backend (engine="pydap") if DAP support in the C library is ever unavailable.
+pydap>=3.4,<4
+
+# ── Gridded data handling ─────────────────────────────────────────────────────
+# xarray provides labelled N-D arrays and integrates with netCDF4/pydap for
+# lazy remote OPeNDAP access and with dask for chunked in-memory processing.
+xarray>=2023.6,<2026
+
+# dask enables chunked/lazy loading of large current grids so that full
+# time-series data does not need to fit in RAM at once.
+dask[array]>=2023.6,<2026
+
+# ── Tidal harmonic analysis ───────────────────────────────────────────────────
+# utide is pip-only (not on conda) and performs UTide harmonic analysis.
+# It depends on numpy and scipy, which are already installed above.
+utide>=0.3,<1
+
+# ── GRIB2 support ─────────────────────────────────────────────────────────────
+# eccodes (Python) is a thin wrapper around the ecCodes C library.
+# The C library (libeccodes-dev) must be installed at the OS level first —
+# see the Dockerfile apt-get step.
+eccodes>=1.6,<2
+
+# cfgrib reads and writes GRIB2 files as xarray datasets.
+# It requires the eccodes Python package (and transitively the C library).
+cfgrib>=0.9.10,<1
+
+# ── HTTP fallback ─────────────────────────────────────────────────────────────
+# requests provides a plain HTTP/HTTPS client for ERDDAP REST endpoints as a
+# fallback when OPeNDAP access is not suitable (e.g. small metadata queries).
+requests>=2.31,<3
+
+# ── Progress and visualisation ────────────────────────────────────────────────
+# tqdm wraps iterators with a progress bar — useful for long grid-point loops.
+tqdm>=4.65,<5
+
+# matplotlib is optional but convenient for sanity-checking harmonic fits and
+# reconstructed current fields before writing output files.
+matplotlib>=3.7,<4
+
+# ── Interactive environment ───────────────────────────────────────────────────
+# JupyterLab for exploratory analysis sessions inside the container.
+# Start with: jupyter lab --ip=0.0.0.0 --no-browser --allow-root
+jupyterlab>=4.0,<5
